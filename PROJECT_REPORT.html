@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Table Reservation System - Project Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+            padding: 2cm;
+        }
+
+        h1 {
+            font-size: 24pt;
+            text-align: center;
+            margin-bottom: 10pt;
+            color: #1a1a1a;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 16pt;
+            margin-top: 20pt;
+            margin-bottom: 12pt;
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5pt;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 14pt;
+            margin-top: 15pt;
+            margin-bottom: 8pt;
+            color: #34495e;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            font-size: 12pt;
+            margin-top: 10pt;
+            margin-bottom: 6pt;
+            color: #555;
+        }
+
+        p {
+            margin-bottom: 10pt;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 20pt;
+            margin-bottom: 10pt;
+        }
+
+        li {
+            margin-bottom: 5pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15pt;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8pt;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f5f5f5;
+            padding: 2pt 4pt;
+            font-size: 10pt;
+        }
+
+        pre {
+            background-color: #f5f5f5;
+            padding: 10pt;
+            border-left: 3px solid #3498db;
+            overflow-x: auto;
+            margin-bottom: 15pt;
+            font-size: 9pt;
+            page-break-inside: avoid;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14pt;
+            color: #666;
+            margin-bottom: 30pt;
+        }
+
+        .section {
+            page-break-inside: avoid;
+        }
+
+        .diagram {
+            text-align: center;
+            margin: 15pt 0;
+            padding: 15pt;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            page-break-inside: avoid;
+        }
+
+        .diagram-box {
+            display: inline-block;
+            padding: 8pt 15pt;
+            margin: 3pt;
+            background: #3498db;
+            color: white;
+            border-radius: 4pt;
+            font-size: 10pt;
+        }
+
+        .flow-arrow {
+            font-size: 14pt;
+            color: #666;
+            margin: 0 5pt;
+        }
+
+        .two-column {
+            display: flex;
+            gap: 20pt;
+        }
+
+        .two-column > div {
+            flex: 1;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 20pt 0;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Restaurant Table Reservation System</h1>
+<p class="subtitle">Comprehensive Project Report</p>
+
+<div class="section">
+<h2>1. Introduction</h2>
+
+<h3>1.1 Project Overview</h3>
+<p>The Restaurant Table Reservation System is a full-stack web application designed to automate the table booking process for restaurants. The system allows customers to create accounts, browse available tables, make reservations, and manage their bookings through an intuitive web interface.</p>
+
+<h3>1.2 Objectives</h3>
+<ul>
+<li>Provide an online platform for customers to book restaurant tables</li>
+<li>Implement secure user authentication</li>
+<li>Prevent double bookings through validation</li>
+<li>Allow users to view and cancel their reservations</li>
+<li>Demonstrate full-stack development skills using modern technologies</li>
+</ul>
+
+<h3>1.3 Scope</h3>
+<p>This project is developed as a college-level educational project with the following scope:</p>
+<ul>
+<li>User registration and authentication</li>
+<li>Table browsing and selection</li>
+<li>Reservation creation with validation</li>
+<li>Reservation management (view/cancel)</li>
+<li>Clean, minimal UI design</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>2. Technology Stack</h2>
+
+<h3>2.1 Frontend Technologies</h3>
+<table>
+<tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+<tr><td>React</td><td>18.2.0</td><td>UI Framework</td></tr>
+<tr><td>React DOM</td><td>18.2.0</td><td>React rendering</td></tr>
+<tr><td>React Scripts</td><td>5.0.1</td><td>Build and dev server</td></tr>
+</table>
+
+<h3>2.2 Backend Technologies</h3>
+<table>
+<tr><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+<tr><td>Spring Boot</td><td>3.2.0</td><td>Backend framework</td></tr>
+<tr><td>Spring Data JPA</td><td>3.2.0</td><td>ORM & Database access</td></tr>
+<tr><td>Spring Security</td><td>3.2.0</td><td>Security framework</td></tr>
+<tr><td>Java</td><td>17</td><td>Programming language</td></tr>
+</table>
+
+<h3>2.3 Database</h3>
+<table>
+<tr><th>Technology</th><th>Type</th><th>Purpose</th></tr>
+<tr><td>H2 Database</td><td>In-memory</td><td>Data storage</td></tr>
+<tr><td>Hibernate</td><td>ORM</td><td>Database mapping</td></tr>
+</table>
+
+<h3>2.4 Security & Authentication</h3>
+<table>
+<tr><th>Technology</th><th>Purpose</th></tr>
+<tr><td>JWT (JSON Web Tokens)</td><td>Stateless authentication</td></tr>
+<tr><td>BCrypt</td><td>Password encryption</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>3. Features Implemented</h2>
+
+<h3>3.1 User Authentication</h3>
+<ul>
+<li><span class="bold">Registration:</span> Users can create an account with name, email, and password</li>
+<li><span class="bold">Login:</span> Registered users can login with email and password</li>
+<li><span class="bold">Token Management:</span> Token stored in localStorage, included in Authorization header, expires in 24 hours</li>
+</ul>
+
+<h3>3.2 Table Management</h3>
+<ul>
+<li>Pre-loaded Tables: 6 default tables (T1-T6)</li>
+<li>Capacity Range: 2-10 people</li>
+<li>Availability Status: Boolean flag</li>
+</ul>
+
+<h3>3.3 Reservation System</h3>
+<ul>
+<li>Booking Fields: Table selection, reservation date, reservation time (16 time slots), number of people</li>
+<li>Validation: Capacity check, double booking prevention, date must be today or future</li>
+</ul>
+
+<h3>3.4 User Dashboard</h3>
+<ul>
+<li>View all personal reservations</li>
+<li>Display reservation details (table, date, time, status)</li>
+<li>Cancel confirmed reservations</li>
+<li>Status tracking: CONFIRMED / CANCELLED</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>4. Project Architecture</h2>
+
+<h3>4.1 System Architecture</h3>
+<div class="diagram">
+<div class="diagram-box">Client (React)</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">API Service</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">REST Controllers</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Services</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Repositories</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">H2 Database</div>
+</div>
+
+<h3>4.2 Backend Package Structure</h3>
+<pre>
+backend/src/main/java/com/restaurant/
+├── RestaurantReservationApplication.java
+├── entity/
+│   ├── User.java
+│   ├── RestaurantTable.java
+│   └── Reservation.java
+├── repository/
+│   ├── UserRepository.java
+│   ├── TableRepository.java
+│   └── ReservationRepository.java
+├── service/
+│   ├── UserService.java
+│   ├── JwtService.java
+│   ├── TableService.java
+│   └── ReservationService.java
+├── controller/
+│   ├── AuthController.java
+│   ├── TableController.java
+│   └── ReservationController.java
+├── dto/
+│   ├── RegisterRequest.java
+│   ├── LoginRequest.java
+│   ├── AuthResponse.java
+│   ├── ReservationRequest.java
+│   └── ReservationResponse.java
+└── config/
+    ├── SecurityConfig.java
+    ├── JwtAuthenticationFilter.java
+    └── GlobalExceptionHandler.java
+</pre>
+</div>
+
+<div class="section">
+<h2>5. Database Design</h2>
+
+<h3>5.1 Entity Relationship</h3>
+<div class="diagram">
+<div style="display:inline-block; padding:10pt; border:2px solid #333; margin:5pt;">
+<strong>USERS</strong><br/>
+id (PK)<br/>
+email<br/>
+password<br/>
+name
+</div>
+<span style="font-size:18pt;">→</span>
+<div style="display:inline-block; padding:10pt; border:2px solid #333; margin:5pt;">
+<strong>RESERVATIONS</strong><br/>
+id (PK)<br/>
+user_id (FK)<br/>
+table_id (FK)<br/>
+reservation_date<br/>
+reservation_time<br/>
+number_of_people<br/>
+status
+</div>
+<span style="font-size:18pt;">←</span>
+<div style="display:inline-block; padding:10pt; border:2px solid #333; margin:5pt;">
+<strong>TABLES</strong><br/>
+id (PK)<br/>
+table_number<br/>
+capacity<br/>
+available
+</div>
+</div>
+
+<h3>5.2 Table Definitions</h3>
+<table>
+<tr><th>Table</th><th>Column</th><th>Type</th><th>Constraints</th></tr>
+<tr><td rowspan="4">users</td><td>id</td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+<tr><td>email</td><td>VARCHAR(255)</td><td>UNIQUE, NOT NULL</td></tr>
+<tr><td>password</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+<tr><td>name</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+<tr><td rowspan="4">restaurant_tables</td><td>id</td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+<tr><td>table_number</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+<tr><td>capacity</td><td>INT</td><td>NOT NULL</td></tr>
+<tr><td>available</td><td>BOOLEAN</td><td>DEFAULT TRUE</td></tr>
+<tr><td rowspan="7">reservations</td><td>id</td><td>BIGINT</td><td>PRIMARY KEY, AUTO_INCREMENT</td></tr>
+<tr><td>user_id</td><td>BIGINT</td><td>FOREIGN KEY → users.id</td></tr>
+<tr><td>table_id</td><td>BIGINT</td><td>FOREIGN KEY → restaurant_tables.id</td></tr>
+<tr><td>reservation_date</td><td>DATE</td><td>NOT NULL</td></tr>
+<tr><td>reservation_time</td><td>TIME</td><td>NOT NULL</td></tr>
+<tr><td>number_of_people</td><td>INT</td><td>NOT NULL</td></tr>
+<tr><td>status</td><td>VARCHAR(255)</td><td>DEFAULT 'CONFIRMED'</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>6. API Documentation</h2>
+
+<h3>6.1 Authentication Endpoints</h3>
+<table>
+<tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+<tr><td>POST</td><td>/api/auth/register</td><td>Register new user</td><td>No</td></tr>
+<tr><td>POST</td><td>/api/auth/login</td><td>Login user</td><td>No</td></tr>
+</table>
+
+<h3>6.2 Table Endpoints</h3>
+<table>
+<tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+<tr><td>GET</td><td>/api/tables/available</td><td>Get all available tables</td><td>No</td></tr>
+<tr><td>GET</td><td>/api/tables</td><td>Get all tables</td><td>No</td></tr>
+</table>
+
+<h3>6.3 Reservation Endpoints</h3>
+<table>
+<tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth Required</th></tr>
+<tr><td>POST</td><td>/api/reservations</td><td>Create reservation</td><td>Yes</td></tr>
+<tr><td>GET</td><td>/api/reservations</td><td>Get user reservations</td><td>Yes</td></tr>
+<tr><td>DELETE</td><td>/api/reservations/{id}</td><td>Cancel reservation</td><td>Yes</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>7. Code Implementation</h2>
+
+<h3>7.1 Backend Configuration</h3>
+<pre>
+# application.properties
+server.port=8080
+spring.datasource.url=jdbc:h2:mem:restaurantdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.jpa.hibernate.ddl-auto=create-drop
+jwt.secret=MySecretKeyForJWTTokenGeneration12345678901234567890
+jwt.expiration=86400000
+</pre>
+
+<h3>7.2 User Entity</h3>
+<pre>
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true, nullable = false)
+    private String email;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false)
+    private String name;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Reservation> reservations = new ArrayList<>();
+}
+</pre>
+
+<h3>7.3 Security Configuration</h3>
+<pre>
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/tables/**").permitAll()
+                .requestMatchers("/api/reservations/**").authenticated()
+                .anyRequest().authenticated()
+            )
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            );
+        http.addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+        return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+</pre>
+
+<h3>7.4 JWT Service</h3>
+<pre>
+@Service
+public class JwtService {
+    @Value("${jwt.secret}")
+    private String secretKey;
+
+    @Value("${jwt.expiration}")
+    private Long expiration;
+
+    public String generateToken(User user) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("userId", user.getId());
+        claims.put("email", user.getEmail());
+        claims.put("name", user.getName());
+        return createToken(claims, user.getEmail());
+    }
+
+    private String createToken(Map<String, Object> claims, String subject) {
+        Date now = new Date();
+        Date expiryDate = new Date(now.getTime() + expiration);
+        return Jwts.builder()
+            .claims(claims)
+            .subject(subject)
+            .issuedAt(now)
+            .expiration(expiryDate)
+            .signWith(getSigningKey())
+            .compact();
+    }
+
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(secretKey.getBytes());
+    }
+
+    public boolean validateToken(String token, String email) {
+        return (extractEmail(token).equals(email) && !isTokenExpired(token));
+    }
+
+    private Claims extractClaims(String token) {
+        return Jwts.parser()
+            .verifyWith(getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+    }
+}
+</pre>
+
+<h3>7.5 Frontend App Component</h3>
+<pre>
+function App() {
+  const [currentPage, setCurrentPage] = useState('login');
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    const userName = localStorage.getItem('userName');
+    if (token && userName) {
+      setUser({ token, name: userName });
+      setCurrentPage('dashboard');
+    }
+  }, []);
+
+  const handleAuthSuccess = (authData) => {
+    localStorage.setItem('token', authData.token);
+    localStorage.setItem('userName', authData.name);
+    setUser(authData);
+    setCurrentPage('dashboard');
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('userName');
+    setUser(null);
+    setCurrentPage('login');
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'login': return <Login onLogin={handleAuthSuccess} />;
+      case 'register': return <Register onRegister={handleAuthSuccess} />;
+      case 'dashboard': return <Dashboard user={user} />;
+      case 'book': return <BookTable user={user} />;
+    }
+  };
+
+  return (
+    &lt;div className="app"&gt;
+      {renderNavbar()}
+      &lt;div className="container"&gt;{renderPage()}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+</pre>
+</div>
+
+<div class="section">
+<h2>8. System Flow Diagrams</h2>
+
+<h3>8.1 User Registration Flow</h3>
+<div class="diagram">
+<div class="diagram-box">User Input</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Validate Input</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Save to DB</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Generate JWT</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Return Response</div>
+</div>
+
+<h3>8.2 Reservation Booking Flow</h3>
+<div class="diagram">
+<div class="diagram-box">Select Table</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Select Date</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Select Time</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Validate Capacity</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Check Double Booking</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Create Reservation</div>
+</div>
+
+<h3>8.3 Authentication Flow</h3>
+<div class="diagram">
+<div class="diagram-box">User Login</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Find User</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Verify Password</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Generate JWT</div>
+<span class="flow-arrow">→</span>
+<div class="diagram-box">Store in localStorage</div>
+</div>
+</div>
+
+<div class="section">
+<h2>9. Security Implementation</h2>
+
+<h3>9.1 Security Features</h3>
+<table>
+<tr><th>Feature</th><th>Implementation</th></tr>
+<tr><td>Password Encryption</td><td>BCrypt with 10 rounds</td></tr>
+<tr><td>Authentication</td><td>JWT (HMAC-SHA256)</td></tr>
+<tr><td>Token Expiration</td><td>24 hours</td></tr>
+<tr><td>Session Management</td><td>Stateless (no server sessions)</td></tr>
+<tr><td>CORS</td><td>All origins allowed</td></tr>
+</table>
+
+<h3>9.2 Protected vs Public Endpoints</h3>
+<table>
+<tr><th>Public Endpoints</th><th>Protected Endpoints</th></tr>
+<tr><td>/api/auth/register</td><td>/api/reservations (all)</td></tr>
+<tr><td>/api/auth/login</td><td></td></tr>
+<tr><td>/api/tables/available</td><td></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>10. How to Run</h2>
+
+<h3>10.1 Prerequisites</h3>
+<table>
+<tr><th>Requirement</th><th>Minimum Version</th></tr>
+<tr><td>Java</td><td>17</td></tr>
+<tr><td>Node.js</td><td>14</td></tr>
+<tr><td>Maven</td><td>3.6+</td></tr>
+</table>
+
+<h3>10.2 Backend Setup</h3>
+<pre>
+cd restaurant-reservation/backend
+mvn clean install
+mvn spring-boot:run
+</pre>
+<p>Backend runs on: <strong>http://localhost:8080</strong></p>
+
+<h3>10.3 Frontend Setup</h3>
+<pre>
+cd restaurant-reservation/frontend
+npm install
+npm start
+</pre>
+<p>Frontend runs on: <strong>http://localhost:3000</strong></p>
+</div>
+
+<div class="section">
+<h2>11. Testing</h2>
+
+<h3>11.1 API Test Cases</h3>
+<table>
+<tr><th>Test</th><th>Method</th><th>Endpoint</th><th>Body</th></tr>
+<tr><td>Register</td><td>POST</td><td>/api/auth/register</td><td>{"name":"Test","email":"test@test.com","password":"123"}</td></tr>
+<tr><td>Login</td><td>POST</td><td>/api/auth/login</td><td>{"email":"test@test.com","password":"123"}</td></tr>
+<tr><td>Get Tables</td><td>GET</td><td>/api/tables/available</td><td>-</td></tr>
+<tr><td>Create Reservation</td><td>POST</td><td>/api/reservations</td><td>{"tableId":1,"reservationDate":"2026-04-20","reservationTime":"19:00:00","numberOfPeople":2}</td></tr>
+<tr><td>Get Reservations</td><td>GET</td><td>/api/reservations</td><td>Header: Authorization: Bearer &lt;token&gt;</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>12. Limitations & Future Enhancements</h2>
+
+<h3>12.1 Current Limitations</h3>
+<ul>
+<li>In-memory database (data resets on restart)</li>
+<li>No admin panel</li>
+<li>No payment integration</li>
+<li>No email notifications</li>
+</ul>
+
+<h3>12.2 Recommended Enhancements</h3>
+<ul>
+<li>Phase 1: Migrate to MySQL/PostgreSQL</li>
+<li>Phase 2: Admin dashboard, table calendar view</li>
+<li>Phase 3: Email confirmations, SMS alerts</li>
+<li>Phase 4: Payment gateway integration</li>
+<li>Phase 5: Restaurant menu, online ordering</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>13. Conclusion</h2>
+
+<p>This Restaurant Table Reservation System successfully demonstrates a complete full-stack web application with:</p>
+<ul>
+<li><strong>Authentication:</strong> JWT-based stateless authentication with secure password storage</li>
+<li><strong>REST API:</strong> Well-structured REST endpoints following best practices</li>
+<li><strong>Database:</strong> JPA/Hibernate integration with H2 in-memory database</li>
+<li><strong>Frontend:</strong> React-based single-page application with clean UI</li>
+<li><strong>Security:</strong> BCrypt password encryption, JWT token validation, CORS configuration</li>
+</ul>
+
+<p><strong>Technologies Used:</strong> React + Spring Boot + JWT + H2 Database + Maven + npm</p>
+<p><strong>Project Date:</strong> April 2026</p>
+</div>
+
+<hr />
+
+<p class="center"><strong>--- End of Report ---</strong></p>
+
+</body>
+</html>
